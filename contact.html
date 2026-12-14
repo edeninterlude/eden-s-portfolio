@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me | Eden R</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <a class="logo" href="index.html" aria-label="edeninterlude">edeninterlude.</a>
+
+    <nav aria-label="Main menu">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Portfolio</a></li>
+            <li><a href="contact.html" aria-current="page">Contact Me</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <article>
+
+        <h1>Contact Me</h1>
+        <br><br>
+
+        <h4>Designer • Chico, California</h4>
+        <br>
+
+        <p>UX Design | Packaging | Web | 3D | Character Design | Art</p>
+        <br><br>
+
+        <form id="contactform" novalidate>
+            <label for="name">Name:</label><br>
+            <input type="text" id="name" name="name" autocomplete="name">
+            <br><br>
+
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" autocomplete="email">
+            <br><br>
+
+            <label for="message">Message:</label><br>
+            <textarea id="message" name="message" rows="5"></textarea>
+
+            <p id="counter">0 characters entered</p>
+
+            <p id="feedback" role="status" aria-live="polite"></p>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <br><br>
+
+        <iframe
+            src="https://mapbuilder.app/m/6xmuSjkZZmQO2CSo2xeC"
+            style="border:0;width:100%;height:400px"
+            loading="lazy"
+            title="Chico map">
+        </iframe>
+
+        <p style="margin:6px 0 0;font:400 12px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#6b7280">
+            Interactive map built with
+            <a href="https://mapbuilder.app"
+               target="_blank"
+               rel="noopener noreferrer"
+               style="color:#4b5563;font-weight:600;text-decoration:none">
+                Map builder
+            </a>
+        </p>
+
+    </article>
+
+    <div class="pinkFade"></div>
+
+    <footer>
+        <p>
+            <a href="contact.html">Get in touch</a> or
+            <a href="projects.html">see my work</a>.
+        </p>
+        <p>&copy; 2026 edeninterlude</p>
+    </footer>
+
+</main>
+
+<!-- MUSIC PLAYER -->
+<div class="music-player" id="music-player">
+
+    <button class="music-toggle" id="music-toggle" type="button"
+        aria-expanded="false" aria-controls="music-panel">
+        <span class="music-toggle-dot" aria-hidden="true"></span>
+        <span>MY MUSIC</span>
+        <span class="music-toggle-track" id="music-toggle-track">NOW PLAYING</span>
+    </button>
+
+    <section class="music-panel" id="music-panel" aria-label="Music player">
+
+        <div class="music-panel-heading">
+            <span>NOW PLAYING</span>
+            <span class="music-live-dot" aria-hidden="true"></span>
+        </div>
+
+        <div class="music-track-row">
+            <div class="music-track-copy">
+                <strong id="music-track-title">Rolling Stone</strong>
+                <span id="music-track-artist">The Weeknd</span>
+            </div>
+            <span class="music-track-count" id="music-track-count">1/27</span>
+        </div>
+
+        <div class="music-progress-wrap">
+            <input
+                id="music-progress"
+                class="music-progress"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+                step="0.1"
+                aria-label="Song progress">
+
+            <div class="music-time-row">
+                <span id="music-current-time">0:00</span>
+                <span id="music-duration">0:00</span>
+            </div>
+        </div>
+
+        <div class="music-controls" aria-label="Playback controls">
+            <button id="music-prev" type="button" aria-label="Previous song">|◀</button>
+            <button class="music-play" id="music-play" type="button"
+                aria-label="Play" aria-pressed="false">▶</button>
+            <button id="music-next" type="button" aria-label="Next song">▶|</button>
+        </div>
+
+        <div class="music-bottom-row">
+            <span id="music-status" role="status" aria-live="polite">READY</span>
+            <button id="music-playlist-toggle" type="button"
+                aria-expanded="false" aria-controls="music-track-list">
+                27 TRACKS
+            </button>
+        </div>
+
+        <div class="music-track-list" id="music-track-list"
+            aria-label="Song list"></div>
+
+    </section>
+</div>
+
+<!-- SHARED JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>

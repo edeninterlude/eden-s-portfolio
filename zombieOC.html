@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Zombie OC by edeninterlude</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <a class="logo" href="index.html">edeninterlude.</a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact Me</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+<article class="product">
+
+    <p class="project-category">GAME CONCEPT / CHARACTER DESIGN / PIXEL ART</p>
+    <h1>Zombie OC</h1><br><br>
+    <p>Keep running, keep shooting. Try not to die.</p><br>
+
+    <img class="profuct-hero" src="images/mczombie.png" alt="Original pixel art character">
+
+    <section class="case">
+        <h2>The Character</h2>
+        <p>
+            An original character created for an endless side scrolling
+            zombie shooter concept. He's a tired looking guy with messy
+            black hair, an olive-green sweater, and a personality that
+            doesn't exactly match the seriousness of the apocalypse!
+        </p>
+        <p>
+            His personality: sarcastic, laid-back, humorous, somehow still getting himself into trouble.</p>
+    </section>
+
+    <section class="case">
+        <h2>The Game Concept</h2>
+        <p>The game concept follows the character as he runs through
+            an endless side scrolling setting. He fights off waves
+            of zombies and tries to survive for as long as possible.</p>
+        <p>The goal was to combine simple gameplay with
+            a character who brings some personality and humor to
+            an otherwise chaotic setting.</p>
+    </section>
+
+    <section class="case">
+        <h2>Character Artwork</h2>
+        <img class="product-image" src="images/mczombie.png" alt="Zombie game character artwork">
+    </section>
+
+    <p class="back-link"><a href="projects.html">← Back to Portfolio</a></p>
+
+    </article>
+    <div class="pinkFade"></div>
+    <footer> <p><a href="contact.html">Get in touch</a>.</p>
+    <p>&copy; 2026 edeninterlude</p></footer>
+
+</main>
+    <div class="music-player" id="music-player">
+    <button class="music-toggle" id="music-toggle" type="button" aria-expanded="false" aria-controls="music-panel">
+        <span class="music-toggle-dot" aria-hidden="true"></span>
+        <span>MY MUSIC</span>
+        <span class="music-toggle-track" id="music-toggle-track">NOW PLAYING</span>
+    </button>
+    <section class="music-panel" id="music-panel" aria-label="Music player">
+        <div class="music-panel-heading"><span>NOW PLAYING</span><span class="music-live-dot" aria-hidden="true"></span></div>
+        <div class="music-track-row">
+            <div class="music-track-copy"><strong id="music-track-title">Rolling Stone</strong><span id="music-track-artist">The Weeknd</span></div>
+            <span class="music-track-count" id="music-track-count">1/27</span>
+        </div>
+        <div class="music-progress-wrap">
+            <input id="music-progress" class="music-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Song progress">
+            <div class="music-time-row"><span id="music-current-time">0:00</span><span id="music-duration">0:00</span></div>
+        </div>
+        <div class="music-controls" aria-label="Playback controls">
+            <button id="music-prev" type="button" aria-label="Previous song">|◀</button>
+            <button class="music-play" id="music-play" type="button" aria-label="Play" aria-pressed="false">▶</button>
+            <button id="music-next" type="button" aria-label="Next song">▶|</button>
+        </div>
+        <div class="music-bottom-row">
+            <span id="music-status" role="status" aria-live="polite">READY</span>
+            <button id="music-playlist-toggle" type="button" aria-expanded="false" aria-controls="music-track-list">27 TRACKS</button>
+        </div>
+        <div class="music-track-list" id="music-track-list" aria-label="Song list"></div>
+    </section>
+</div>
+    <script src="script.js"></script>
+</body>
+</html>
