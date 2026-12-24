@@ -451,7 +451,7 @@ select, textarea {
     height: auto;
     float: left;
     margin: 0 35px 15px 0;
-    shape-outside: url("edenshapepfp.png");
+    shape-outside: url("images/edenshapepfp.png");
     shape-image-threshold: 0.1;
     shape-margin: 35px;
 }
@@ -462,23 +462,80 @@ select, textarea {
     margin: 60px calc((100% - 100vw) / 2) 0;
 }
 
-footer {
+.site-footer {
     background-color: var(--lavender);
-    padding: 60px 20px;
-    margin: 0 calc((100% - 100vw) / 2);
-}
-
-footer h1 {
     color: var(--bg);
-    text-align: center;
+    padding: 56px 24px 96px;
+    font-family: var(--font), sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: left;
 }
 
-footer p {
+.footer-inner, .footer-bottom {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 32px;
+}
+
+.footer-about {
+    max-width: 380px;
+}
+
+.site-footer .footer-logo {
+    display: inline-block;
+    font-family: 'Highcrest';
+    font-size: 30px;
     color: var(--bg);
+    text-decoration: none;
 }
 
-footer a {
-    color: #280c39;
+.site-footer p {
+    color: var(--bg);
+    text-align: left;
+    margin: 8px 0 20px;
+}
+
+.site-footer .footer-cta {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--lavender);
+    text-decoration: none;
+}
+
+.footer-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 160px;
+}
+
+.site-footer .footer-nav a {
+    color: var(--bg);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.site-footer a:focus-visible {
+    outline-color: var(--bg);
+}
+
+.footer-bottom {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(8, 8, 8, 0.25);
+    gap: 8px;
+    font-size: 13px;
 }
 
 .project {
@@ -797,4 +854,9 @@ footer a {
 }
 @media (prefers-reduced-motion: reduce) {
     .music-toggle, .music-panel, .music-controls button { transition: none; }
+}
+
+/* keeps jump links clear of the fixed header */
+[id] {
+    scroll-margin-top: 90px;
 }
