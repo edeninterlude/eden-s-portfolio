@@ -15,7 +15,9 @@ const splineRuntimePromise = import(
    2. 3D CALCULATOR
 ======================================== */
 
-(async () => {
+let activeCalculator = null;
+
+async function initCalculator() {
     const splineRuntime = await splineRuntimePromise;
     if (!splineRuntime) return;
 
@@ -34,6 +36,7 @@ const splineRuntimePromise = import(
     const calculatorApp = new Application(calculatorCanvas, {
         htmlContentMode: 'inline'
     });
+    activeCalculator = calculatorApp;
 
     const digits = {
         keycapZero: '0',
@@ -153,7 +156,9 @@ const splineRuntimePromise = import(
         console.error('[Calculator] Could not load Spline scene:', error);
     });
 
-})();
+}
+
+initCalculator();
 
 
 /* ========================================
@@ -163,89 +168,93 @@ const splineRuntimePromise = import(
 const MIN_MESSAGE_LENGTH = 20;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const form = document.querySelector('#contactform');
+function initContactForm() {
+    const form = document.querySelector('#contactform');
 
-if (form) {
-    const feedback = document.querySelector('#feedback');
-    const nameInput = document.querySelector('#name');
-    const emailInput = document.querySelector('#email');
-    const messageInput = document.querySelector('#message');
-    const counter = document.querySelector('#counter');
+    if (form) {
+        const feedback = document.querySelector('#feedback');
+        const nameInput = document.querySelector('#name');
+        const emailInput = document.querySelector('#email');
+        const messageInput = document.querySelector('#message');
+        const counter = document.querySelector('#counter');
 
-    function showFeedback(text, type) {
-        if (!feedback) return;
+        function showFeedback(text, type) {
+            if (!feedback) return;
 
-        feedback.textContent = text;
-        feedback.classList.remove('error', 'success');
-        feedback.classList.add(type);
-    }
-
-    function getError(name, email, message) {
-        if (name === '') {
-            return {
-                text: 'Please enter your name.',
-                field: nameInput
-            };
+            feedback.textContent = text;
+            feedback.classList.remove('error', 'success');
+            feedback.classList.add(type);
         }
 
-        if (email === '') {
-            return {
-                text: 'Please enter your email.',
-                field: emailInput
-            };
+        function getError(name, email, message) {
+            if (name === '') {
+                return {
+                    text: 'Please enter your name.',
+                    field: nameInput
+                };
+            }
+
+            if (email === '') {
+                return {
+                    text: 'Please enter your email.',
+                    field: emailInput
+                };
+            }
+
+            if (!EMAIL_PATTERN.test(email)) {
+                return {
+                    text: 'Please enter an email address in a valid format.',
+                    field: emailInput
+                };
+            }
+
+            if (message.length < MIN_MESSAGE_LENGTH) {
+                return {
+                    text: `Please write at least ${MIN_MESSAGE_LENGTH} characters (you have ${message.length}).`,
+                    field: messageInput
+                };
+            }
+
+            return null;
         }
 
-        if (!EMAIL_PATTERN.test(email)) {
-            return {
-                text: 'Please enter an email address in a valid format.',
-                field: emailInput
-            };
+        if (messageInput && counter) {
+            messageInput.addEventListener('input', () => {
+                counter.textContent =
+                    `${messageInput.value.trim().length} characters entered`;
+            });
         }
 
-        if (message.length < MIN_MESSAGE_LENGTH) {
-            return {
-                text: `Please write at least ${MIN_MESSAGE_LENGTH} characters (you have ${message.length}).`,
-                field: messageInput
-            };
-        }
+        form.addEventListener('submit', event => {
+            event.preventDefault();
 
-        return null;
-    }
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const message = messageInput.value.trim();
 
-    if (messageInput && counter) {
-        messageInput.addEventListener('input', () => {
-            counter.textContent =
-                `${messageInput.value.trim().length} characters entered`;
+            const error = getError(name, email, message);
+
+            if (error) {
+                showFeedback(error.text, 'error');
+                if (error.field) error.field.focus();
+                return;
+            }
+
+            showFeedback(
+                `Thanks, ${name}! Your form passed validation.`,
+                'success'
+            );
+
+            form.reset();
+
+            if (counter) {
+                counter.textContent = '0 characters entered';
+            }
         });
     }
-
-    form.addEventListener('submit', event => {
-        event.preventDefault();
-
-        const name = nameInput.value.trim();
-        const email = emailInput.value.trim();
-        const message = messageInput.value.trim();
-
-        const error = getError(name, email, message);
-
-        if (error) {
-            showFeedback(error.text, 'error');
-            if (error.field) error.field.focus();
-            return;
-        }
-
-        showFeedback(
-            `Thanks, ${name}! Your form passed validation.`,
-            'success'
-        );
-
-        form.reset();
-
-        if (counter) {
-            counter.textContent = '0 characters entered';
-        }
-    });
 }
+
+initContactForm();
 
 
 /* ========================================
@@ -253,33 +262,33 @@ if (form) {
 ======================================== */
 
 const MUSIC_TRACKS = [
-    { title: 'Rolling Stone', artist: 'The Weeknd', file: 'Rolling Stone - The Weeknd.mp3' },
-    { title: 'Thin Flesh', artist: 'TRAITRS', file: 'Thin Flesh - TRAITRS.mp3' },
-    { title: '3am', artist: 'Passengers Unknown', file: '3am - Passengers Unknown.mp3' },
-    { title: 'Be Quiet and Drive (Far Away)', artist: 'Deftones', file: 'Be Quiet and Drive (Far Away) - Deftones.mp3' },
-    { title: 'Red Flags and Long Nights', artist: 'She Wants Revenge', file: 'Red Flags And Long Nights - She Wants Revenge.mp3' },
-    { title: 'In for It', artist: 'Tory Lanez, RL Grime', file: 'In For It - Tory Lanez, RL Grime.mp3' },
-    { title: 'The Color Violet', artist: 'Tory Lanez', file: 'The Color Violet - Tory Lanez.mp3' },
-    { title: 'Tell Me', artist: 'Bobby V.', file: 'Tell Me - Bobby V..mp3' },
-    { title: 'Saturn (Live)', artist: 'SZA', file: 'Saturn - Live - SZA.mp3' },
-    { title: 'Gasoline', artist: 'The Weeknd', file: 'Gasoline - The Weeknd.mp3' },
-    { title: 'Every Night', artist: 'Zeke Pujols', file: 'Every Night - Zeke Pujols.mp3' },
-    { title: 'Been Some Time (Need U)', artist: 'Avara', file: 'been some time (need u) - Avara.mp3' },
-    { title: 'Light It', artist: 'Avara, REHMA', file: 'LIGHT IT - Avara, REHMA.mp3' },
-    { title: 'Butterfly Baby', artist: 'Avara, Calla Morgan', file: 'butterfly baby - Avara, Calla Morgan.mp3' },
-    { title: 'TALK', artist: 'RagerClub', file: 'TALK - RagerClub.mp3' },
-    { title: 'Gallowdance', artist: 'Lebanon Hanover', file: 'Gallowdance - Lebanon Hanover.mp3' },
-    { title: 'Amphetamine Logic', artist: 'Sisters of Mercy', file: 'Amphetamine Logic - Sisters of Mercy.mp3' },
-    { title: 'Sweetest Chill', artist: 'Siouxsie and the Banshees', file: 'Sweetest Chill - Siouxsie and the Banshees.mp3' },
-    { title: 'Left Aside', artist: 'Lllyric_', file: 'Left Aside - Lllyric_.mp3' },
-    { title: 'My Own Summer (Shove It)', artist: 'Deftones', file: 'My Own Summer (Shove It) - Deftones.mp3' },
-    { title: 'Is It Really You?', artist: 'Loathe', file: 'Is It Really You_ - Loathe.mp3' },
-    { title: 'How are you', artist: 'Passengers Unknown', file: 'How are you - Passengers Unknown.mp3' },
-    { title: 'Houston Old Head', artist: 'A$AP Rocky', file: 'Houston Old Head - A$AP Rocky.mp3' },
-    { title: 'Ламбада', artist: 'T-Fest, Скриптонит', file: '#U041b#U0430#U043c#U0431#U0430#U0434#U0430 - T-Fest, Skryptonite.mp3' },
-    { title: 'Linda Claire', artist: 'Fleshwater', file: 'Linda Claire - Fleshwater.mp3' },
-    { title: 'No Sense', artist: 'Justin Bieber, Travis Scott', file: 'No Sense - Justin Bieber, Travis Scott.mp3' },
-    { title: 'Piña Colada', artist: 'Shevya', file: 'Pi#U00f1a Colada - Shevya.mp3' }
+    { title: 'Rolling Stone', artist: 'The Weeknd', file: 'music/Rolling Stone - The Weeknd.mp3' },
+    { title: 'Thin Flesh', artist: 'TRAITRS', file: 'music/Thin Flesh - TRAITRS.mp3' },
+    { title: '3am', artist: 'Passengers Unknown', file: 'music/3am - Passengers Unknown.mp3' },
+    { title: 'Be Quiet and Drive (Far Away)', artist: 'Deftones', file: 'music/Be Quiet and Drive (Far Away) - Deftones.mp3' },
+    { title: 'Red Flags and Long Nights', artist: 'She Wants Revenge', file: 'music/Red Flags And Long Nights - She Wants Revenge.mp3' },
+    { title: 'In for It', artist: 'Tory Lanez, RL Grime', file: 'music/In For It - Tory Lanez, RL Grime.mp3' },
+    { title: 'The Color Violet', artist: 'Tory Lanez', file: 'music/The Color Violet - Tory Lanez.mp3' },
+    { title: 'Tell Me', artist: 'Bobby V.', file: 'music/Tell Me - Bobby V..mp3' },
+    { title: 'Saturn (Live)', artist: 'SZA', file: 'music/Saturn - Live - SZA.mp3' },
+    { title: 'Gasoline', artist: 'The Weeknd', file: 'music/Gasoline - The Weeknd.mp3' },
+    { title: 'Every Night', artist: 'Zeke Pujols', file: 'music/Every Night - Zeke Pujols.mp3' },
+    { title: 'Been Some Time (Need U)', artist: 'Avara', file: 'music/been some time (need u) - Avara.mp3' },
+    { title: 'Light It', artist: 'Avara, REHMA', file: 'music/LIGHT IT - Avara, REHMA.mp3' },
+    { title: 'Butterfly Baby', artist: 'Avara, Calla Morgan', file: 'music/butterfly baby - Avara, Calla Morgan.mp3' },
+    { title: 'TALK', artist: 'RagerClub', file: 'music/TALK - RagerClub.mp3' },
+    { title: 'Gallowdance', artist: 'Lebanon Hanover', file: 'music/Gallowdance - Lebanon Hanover.mp3' },
+    { title: 'Amphetamine Logic', artist: 'Sisters of Mercy', file: 'music/Amphetamine Logic - Sisters of Mercy.mp3' },
+    { title: 'Sweetest Chill', artist: 'Siouxsie and the Banshees', file: 'music/Sweetest Chill - Siouxsie and the Banshees.mp3' },
+    { title: 'Left Aside', artist: 'Lllyric_', file: 'music/Left Aside - Lllyric_.mp3' },
+    { title: 'My Own Summer (Shove It)', artist: 'Deftones', file: 'music/My Own Summer (Shove It) - Deftones.mp3' },
+    { title: 'Is It Really You?', artist: 'Loathe', file: 'music/Is It Really You_ - Loathe.mp3' },
+    { title: 'How are you', artist: 'Passengers Unknown', file: 'music/How are you - Passengers Unknown.mp3' },
+    { title: 'Houston Old Head', artist: 'A$AP Rocky', file: 'music/Houston Old Head - A$AP Rocky.mp3' },
+    { title: 'Ламбада', artist: 'T-Fest, Скриптонит', file: 'music/#U041b#U0430#U043c#U0431#U0430#U0434#U0430 - T-Fest, Skryptonite.mp3' },
+    { title: 'Linda Claire', artist: 'Fleshwater', file: 'music/Linda Claire - Fleshwater.mp3' },
+    { title: 'No Sense', artist: 'Justin Bieber, Travis Scott', file: 'music/No Sense - Justin Bieber, Travis Scott.mp3' },
+    { title: 'Piña Colada', artist: 'Shevya', file: 'music/Pi#U00f1a Colada - Shevya.mp3' }
 ];
 
 const musicPlayer = document.getElementById('music-player');
@@ -581,11 +590,144 @@ if (musicPlayer) {
         };
 
         buildPlaylist();
-        playTrack(0, false);
+
+        // Backup for full page loads (refresh, or files opened by double-click)
+        let saved = null;
+        try {
+            saved = JSON.parse(sessionStorage.getItem('musicState'));
+        } catch (error) {
+            saved = null;
+        }
+
+        playTrack(saved ? saved.track : 0, false);
+
+        if (saved) {
+            audio.addEventListener('loadedmetadata', () => {
+                audio.currentTime = saved.time;
+
+                if (!saved.playing) return;
+
+                audio.play().catch(() => {
+                    // Browser blocked autoplay, so resume on the next click
+                    const resume = event => {
+                        document.removeEventListener('click', resume);
+                        if (!musicPlayer.contains(event.target)) audio.play();
+                    };
+                    document.addEventListener('click', resume);
+                });
+            }, { once: true });
+        }
+
+        window.addEventListener('pagehide', () => {
+            try {
+                sessionStorage.setItem('musicState', JSON.stringify({
+                    track: currentTrack,
+                    time: audio.currentTime,
+                    playing: !audio.paused
+                }));
+            } catch (error) {
+                console.warn('[Music] Could not save state:', error);
+            }
+        });
 
     } else {
         console.error(
             '[Music] Some required widget elements are missing.'
         );
     }
+}
+
+
+/* ========================================
+   5. PAGE SWITCHING (keeps music playing)
+======================================== */
+
+// Only works on a web server. Double-clicked files load pages normally.
+if (location.protocol.startsWith('http')) {
+    let currentPath = location.pathname;
+    let latestRequest = 0;
+
+    const loadAsset = element => new Promise(resolve => {
+        element.onload = element.onerror = resolve;
+    });
+
+    async function showPage(url, addToHistory) {
+        const request = ++latestRequest;
+
+        try {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(response.status);
+
+            const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const newMain = page.querySelector('body > main');
+            const newHeader = page.querySelector('body > .site-header');
+            if (!newMain || !newHeader) throw new Error('Missing content');
+
+            // Match the page's Bootstrap use so every page looks the same as before
+            const styleSheet = document.querySelector('link[href="style.css"]');
+            const oldBootstrap = document.querySelector('link[href*="bootstrap"]');
+            const newBootstrap = page.querySelector('link[href*="bootstrap"]');
+
+            if (newBootstrap && !oldBootstrap) {
+                const link = document.importNode(newBootstrap);
+                const loaded = loadAsset(link);
+                styleSheet.before(link);
+                await loaded;
+            }
+
+            if (request !== latestRequest) return;
+
+            if (!newBootstrap && oldBootstrap) oldBootstrap.remove();
+
+            const scriptTag = page.querySelector('script[src*="bootstrap"]');
+            if (scriptTag && !window.bootstrap) {
+                const script = document.createElement('script');
+                script.src = scriptTag.src;
+                document.body.appendChild(script);
+            }
+
+            if (activeCalculator) {
+                activeCalculator.dispose();
+                activeCalculator = null;
+            }
+
+            if (addToHistory) history.pushState(null, '', url);
+            currentPath = location.pathname;
+
+            document.title = page.title;
+            document.body.className = page.body.className;
+            document.querySelector('body > .site-header').replaceWith(newHeader);
+            document.querySelector('body > main').replaceWith(newMain);
+
+            const target = location.hash && document.getElementById(location.hash.slice(1));
+            if (target) target.scrollIntoView();
+            else window.scrollTo({ top: 0, behavior: 'instant' });
+
+            initContactForm();
+            initCalculator();
+
+        } catch (error) {
+            console.warn('[Pages] Loading normally instead:', error);
+            location.href = url;
+        }
+    }
+
+    document.addEventListener('click', event => {
+        const link = event.target.closest('a[href]');
+
+        if (!link || link.target || link.hasAttribute('download')) return;
+        if (event.defaultPrevented || event.button !== 0) return;
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+        const url = new URL(link.href);
+        if (url.origin !== location.origin || !url.pathname.endsWith('.html')) return;
+        if (url.pathname === location.pathname && url.hash) return;
+
+        event.preventDefault();
+        showPage(url.href, true);
+    });
+
+    window.addEventListener('popstate', () => {
+        if (location.pathname !== currentPath) showPage(location.href, false);
+    });
 }
